@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика конфиденциальности — ЦИКЛОСФЕРА (SAGDALON)</title>
+<meta name="description" content="Политика конфиденциальности офлайн-приложения «ЦИКЛОСФЕРА — Колесо 13 Лун» (Экосистема SAGDALON): локальное хранение данных на устройстве, отсутствие рекламы и скрытой телеметрии.">
+<style>
+  :root {
+    --bg: #0b0a09;
+    --card: #151311;
+    --line: rgba(245, 185, 81, 0.28);
+    --line-soft: rgba(255, 244, 224, 0.12);
+    --txt: #faf6ef;
+    --mut: #b9ae9e;
+    --gold: #f5b951;
+    --acc: #38d39f;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f7fc;
+      --card: #ffffff;
+      --line: rgba(2, 132, 199, 0.28);
+      --line-soft: rgba(15, 23, 42, 0.12);
+      --txt: #0f172a;
+      --mut: #475569;
+      --gold: #b45309;
+      --acc: #0284c7;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 14px 48px;
+    background: var(--bg);
+    color: var(--txt);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.62;
+    font-size: 14.5px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  .head {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 18px;
+    margin-bottom: 14px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(22px, 4.6vw, 29px);
+    line-height: 1.2;
+    color: var(--txt);
+  }
+  .meta { margin: 0; font-size: 13px; color: var(--mut); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--line-soft);
+    padding-bottom: 6px;
+  }
+  p { margin: 0 0 8px; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 6px 0 6px 18px; padding: 0; }
+  li { margin: 4px 0; }
+  code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 13px;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: rgba(127, 127, 127, 0.14);
+  }
+  a { color: var(--acc); text-decoration: none; border-bottom: 1px solid currentColor; }
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--mut);
+    margin-top: 18px;
+    padding-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div class="kicker">Экосистема SAGDALON · Правовой документ</div>
+    <h1>Политика конфиденциальности приложения «ЦИКЛОСФЕРА»</h1>
+    <p class="meta">Дата редакции: 27 декабря 2026 г. · Правообладатель: Соболев Александр Сергеевич (плательщик НПД, ИНН 790340061462)</p>
+  </header>
+
+  <section>
+    <h2>1. Общие положения</h2>
+    <p>Настоящая Политика конфиденциальности определяет порядок обращения с данными пользователей при использовании программы «ЦИКЛОСФЕРА — Колесо 13 Лун» (далее — Приложение) на устройствах Android, Windows, macOS, Linux и в веб-версии.</p>
+    <p>Приложение является персональным офлайн-календарём, планировщиком, астрономическим справочником и дневником самонаблюдения. В Приложении нет обязательной регистрации, рекламных сетей, сторонних трекеров аналитики и скрытой передачи пользовательских записей.</p>
+  </section>
+
+  <section>
+    <h2>2. Какие данные вводит пользователь и где они хранятся</h2>
+    <p>Все пользовательские данные обрабатываются и сохраняются исключительно локально в памяти устройства пользователя (в хранилище браузера или встроенной среды запуска <code>localStorage</code>):</p>
+    <ul>
+      <li>имя (псевдоним), дата, время, часовой пояс и координаты места рождения — для построения расчётов профиля и карты;</li>
+      <li>необязательные данные второго профиля — для сравнения совместимости и совместного режима;</li>
+      <li>текущий город или координаты — для расчёта времени восхода, захода и длины светового дня;</li>
+      <li>текстовые заметки и оценки дневника самонаблюдения (<code>+</code>, <code>0</code>, <code>−</code>);</li>
+      <li>настройки интерфейса (светлая или тёмная тема, отображение подсказок, выбранная дата);</li>
+      <li>персональный код активации формата <code>CYC1.…</code>, проверяемый локально криптографической подписью <code>Ed25519</code> без отправки на сервер.</li>
+    </ul>
+    <p>Разработчик не собирает, не получает, не хранит на собственных серверах и не передаёт третьим лицам перечисленные записи пользователя.</p>
+  </section>
+
+  <section>
+    <h2>3. Разрешения устройства</h2>
+    <ul>
+      <li><b>Геолокация (по явному нажатию кнопки «GPS»):</b> используется однократно на стороне устройства для подстановки координат и ближайшего города из встроенного справочника (194 города мира). Координаты не отправляются разработчику. Пользователь может не выдавать разрешение и выбрать город вручную.</li>
+      <li><b>Локальные уведомления (по согласию пользователя):</b> в нативной оболочке могут планироваться локальные напоминания на самом устройстве через 7 и 30 дней бездействия без использования серверных push-сервисов.</li>
+      <li><b>Файлы и экспорт:</b> сохранение резервных копий (<code>.json</code>), таблиц (<code>.csv</code>) и календарей (<code>.ics</code>), а также импорт резервной копии выполняются только по прямому действию пользователя.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Внешние переходы и оплата</h2>
+    <p>Само расчётное ядро и дневник работают без подключения к интернету. При переходе пользователя по внешним ссылкам на витрину разработчика (<a href="https://github.io" target="_blank" rel="noopener">sagdalon-mag.github.io/SAGDALON_SHOP/</a>) или в сообщества разработчика обработка сведений при оплате регулируется правилами соответствующего платёжного сервиса и законодательства Российской Федерации (включая Федеральный закон № 152-ФЗ «О персональных данных»).</p>
+    <p>Платёжные реквизиты банковских карт в Приложении не запрашиваются и не сохраняются.</p>
+  </section>
+
+  <section>
+    <h2>5. Управление данными и удаление</h2>
+    <p>Пользователь полностью контролирует свои локальные данные и может в любой момент:</p>
+    <ul>
+      <li>выгрузить копию профиля, настроек и дневника через «Дневник» → «Экспорт JSON» или «Экспорт CSV»;</li>
+      <li>удалить профиль кнопкой «Стереть профиль» во вкладке «Профиль»;</li>
+      <li>безвозвратно очистить все локальные записи, настройки и дневник кнопкой «Стереть всё» во вкладке «Дневник» либо удалив Приложение (очистив данные Приложения в настройках устройства).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Возрастные ограничения и обновление Политики</h2>
+    <p>Приложение не предназначено для целенаправленного сбора персональных данных детей. При изменении функциональности Приложения или требований законодательства актуальная редакция Политики публикуется на этой же странице с обновлённой датой.</p>
+  </section>
+
+  <section>
+    <h2>7. Контакты правообладателя</h2>
+    <p>По всем вопросам, связанным с настоящей Политикой конфиденциальности и работой Приложения, можно обратиться к правообладателю:</p>
+    <ul>
+      <li>Правообладатель: Соболев Александр Сергеевич · Экосистема SAGDALON (ИНН 790340061462)</li>
+      <li>ВКонтакте: <a href="https://vk.ru" target="_blank" rel="noopener">vk.ru/sagdalon</a></li>
+      <li>MAX: <a href="https://max.ru" target="_blank" rel="noopener">max.ru/channel_SAGDALON</a></li>
+    </ul>
+  </section>
+
+  <footer>© 2026 Александр Соболев · Экосистема SAGDALON. Все права защищены.</footer>
+</div>
+<script>(function(){var s=String.fromCharCode(47),p='https:'+s+s,a=document.querySelectorAll('a');for(var i=0;i<a.length;i++){var t=(a[i].textContent||'').trim();if(t.indexOf('SAGDALON_SHOP')>=0)a[i].href=p+'sagdalon-mag.github.io'+s+'SAGDALON_SHOP'+s;else if(t.indexOf('vk.ru/sagdalon')>=0)a[i].href=p+'vk.ru'+s+'sagdalon';else if(t.indexOf('max.ru/channel_SAGDALON')>=0)a[i].href=p+'max.ru'+s+'channel_SAGDALON';}})();</script>
+<script>(function(){var s=String.fromCharCode(47),p='https:'+s+s,isAnd=/Android/i.test(navigator.userAgent),a=document.querySelectorAll('a[href*="vk.ru"],a[href*="max.ru"]');for(var i=0;i<a.length;i++){var h0=a[i].getAttribute('href')||'',isVk=h0.indexOf('vk.ru')>=0,host=isVk?'vk.ru':'max.ru',path=isVk?'sagdalon':'channel_SAGDALON',full=p+host+s+path;a[i].href=full;if(isAnd){a[i].removeAttribute('target');}else{a[i].setAttribute('target','_blank');a[i].setAttribute('rel','noopener');}a[i].addEventListener('click',function(f,h,pa){return function(ev){if(/Android/i.test(navigator.userAgent)){ev.preventDefault();location.href='intent:'+s+s+h+s+pa+'#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(f)+';end';}};}(full,host,path));}})();</script>
+</body>
+</html>
